@@ -1,0 +1,2 @@
+import EmployeeList from './EmployeeList.jsx';
+ReactDOM.render( /*#__PURE__*/React.createElement(React.StrictMode, null, /*#__PURE__*/React.createElement(EmployeeList, null)), document.getElementById('content'));

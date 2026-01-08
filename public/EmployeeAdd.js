@@ -1,0 +1,44 @@
+export default class EmployeeAdd extends React.Component {
+  constructor() {
+    super();
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
+
+  handleSubmit(e) {
+    e.preventDefault();
+    const form = document.forms.employeeAdd;
+    const employee = {
+      name: form.name.value,
+      position: form.ext.value,
+      email: form.email.value,
+      level: form.title.value 
+
+    };
+    this.props.createEmployee(employee);
+    form.name.value = '';
+    form.ext.value = '';
+    form.email.value = '';
+    form.title.value = '';
+  }
+
+  render() {
+    return /*#__PURE__*/React.createElement("form", {
+      name: "employeeAdd",
+      onSubmit: this.handleSubmit
+    }, "Name: ", /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      name: "name"
+    }), /*#__PURE__*/React.createElement("br", null), "Extension: ", /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      name: "ext",
+      maxLength: 4
+    }), /*#__PURE__*/React.createElement("br", null), "Email: ", /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      name: "email"
+    }), /*#__PURE__*/React.createElement("br", null), "Title: ", /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      name: "title"
+    }), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("button", null, "Add"));
+  }
+
+}
